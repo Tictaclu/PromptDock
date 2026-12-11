@@ -4,11 +4,11 @@ Written by H&PS Agent Suite from the project's records when its progress changes
 
 | Stage | State | Detail | Progress |
 | --- | --- | --- | --- |
-| Discovery & Frame | Not started | Not started |  |
+| Discovery & Frame | In progress | 0 of 41 requirements reviewed, not signed | 0 of 41 (0%) |
 | Foundation | Not started | Not started |  |
 | Build | Not started | Not started |  |
 | Validate | Not started | Not started |  |
 | Test | Not started | Not started |  |
 | Release / Operate | Not started | Not started |  |
 
-**Next:** Discovery & Frame: Add the tender, statement of work or notes to Requirements
+**Next:** Discovery & Frame: Review and sign the requirements
