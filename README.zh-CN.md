@@ -14,15 +14,15 @@ AI 编程工具的效果，很大程度上取决于你给出的提示词质量�
 
 ### 我的模板（My Templates）
 
-编写并整理你自己的提示词模板，按符合你工作方式的文件夹结构组织。首次运行时，PromptDock 会自动创建一套默认文件夹——需求（Requirements）、设计（Design）、开发（Development）、测试（Testing）、部署（Deployment）、维护（Maintenance）和智能体（Agents）——你可以随时自由增删改名。删除文件夹不会删除其中的模板，这些模板只会变为未归类状态。
+编写并整理你自己的提示词模板，按符合你工作方式的文件夹结构组织。首次运行时，PromptDock 会自动创建一套默认文件夹——需求（Requirements）、设计（Design）、开发（Development）、测试（Testing）、部署（Deployment）、维护（Maintenance）和智能体（Agents）——你可以随时自由增删改名。删除文件夹不会删除其中的模板，这些模板只会变为未归类状态。删除模板同样是软删除：模板会移入保留的 **Deleted** 文件夹，只有在那里第二次删除才会真正删除。向"我的模板"中添加已存在的提示词会被拦截，保证模板库没有重复。
 
 ### 内置预设
 
-扩展内置了 12 条开箱即用的提示词，涵盖调试、重构、测试、文档、代码评审和性能优化场景，并已按场景预先归入对应文件夹。可一键将单个预设或全部预设导入"我的模板"。
+扩展内置了 12 条开箱即用的提示词，涵盖调试、重构、测试、文档、代码评审和性能优化场景，并已按场景预先归入对应文件夹。可一键将单个预设或全部预设导入"我的模板"。删除预设只是将其隐藏（同时在 Deleted 文件夹中留一份副本），随时可通过 **Restore Hidden Presets** 恢复。
 
 ### 来自 AI 工具的历史提示词
 
-PromptDock 自动扫描你本地的 Claude Code、Copilot Chat 和 Codex 会话文件，将你发送过的所有提示词按工具、项目和会话分组呈现。启动时自动执行，且只重新扫描自上次同步以来变化的文件，历史记录再多也能保持流畅。你也可以随时手动触发同步。
+PromptDock 扫描你本地的 Claude Code、Copilot Chat（含 GitHub Copilot CLI）和 Codex 会话文件，将你发送过的所有提示词按工具、项目和会话分组呈现。如果工具保存了回复，AI 的响应会保留在产生它的提示词旁边。同步是按需进行的：运行同步命令、使用工具栏按钮，或点击某个来源旁的同步按钮均可。同步是增量的——基于每个文件的时间戳和大小缓存，只有磁盘上实际变化的文件才会被重新读取，因此历史记录再多也能保持快速。如果某次同步漏掉了提示词，**Force Full Resync** 会清空缓存并从零重建整个归档。
 
 ### 全局搜索
 
@@ -30,26 +30,31 @@ PromptDock 自动扫描你本地的 Claude Code、Copilot Chat 和 Codex 会话�
 
 ### 即时使用提示词
 
-点击提示词名称即可一步完成复制到剪贴板并插入光标处（行为可配置）。提示词内容中的 `{selection}` 占位符会在复制或插入前自动替换为当前编辑器中选中的文本。
+点击提示词名称会打开它所在分区的弹出面板，再点击提示词正文即可一步完成复制到剪贴板并插入光标处（具体行为可配置）。提示词内容中的 `{selection}` 占位符会在复制或插入前自动替换为当前编辑器中选中的文本，`{input:Label}` 占位符则会在每次使用提示词时弹出快速输入框询问取值。若没有可用的活动编辑器进行插入，提示词会改为复制到剪贴板。
 
 ### 独立悬浮面板
 
-点击任意分区（我的模板，或某个 AI 工具来源）上的 **+ New Window** 按钮，将其单独打开为分离面板，方便在编写代码时随时查阅提示词库。
+点击侧边栏中任意提示词名称，即可将其所在分区（我的模板，或某个 AI 工具来源）在代码旁单独打开为一个面板，方便在编写代码时随时查阅提示词库。面板展示每个提示词的完整正文（如捕获到响应，还包含 AI 的响应），并提供每张卡片的 **Add to My Templates**、**Edit**、**Delete** 操作，独立的搜索框，展开/折叠全部按钮，每个文件夹上的 **New prompt** 按钮，以及按来源的同步。复用同一个共享面板——打开其他分区只是切换其内容。
 
 ## 配置项
 
 | 设置项 | 说明 | 默认值 |
 |---|---|---|
-| `promptdock.defaultAction` | 点击提示词时的行为：`copyAndInsert`（复制并插入）、`copyOnly`（仅复制）或 `insertOnly`（仅插入）。 | `copyAndInsert` |
+| `promptdock.defaultAction` | 使用提示词（在弹出面板中点击其正文）时的行为：`copyAndInsert`（复制并插入）、`copyOnly`（仅复制）或 `insertOnly`（仅插入）。 | `copyAndInsert` |
 
 ## 命令
 
-所有命令均可在命令面板中通过 **PromptDock** 分类找到：
+均可在命令面板的 **PromptDock** 分类中调用；最常用的几个也作为工具栏或视图内按钮出现：
 
 - **Search Prompts...** —— 一次性搜索所有提示词
-- **Sync Prompts from Claude Code / Copilot Chat / Codex** —— 手动刷新导入的历史记录
-- **New Prompt Template...** / **New Folder...** —— 在侧边栏中添加到"我的模板"
-- **Import to My Templates** / **Import All Presets** —— 将内置预设复制到你自己的模板库
+- **Sync Prompts from Claude Code / Copilot Chat / Codex** —— 刷新导入的历史记录（工具栏按钮和每个来源旁的 ↻ 同步按钮同样可以）
+- **Force Full Resync (clear cache and re-read all history)** —— 从零重建导入的归档（视图顶部的 ↺ 按钮同样可以）
+- **New Prompt Template...** / **New Folder...** —— 添加到"我的模板"（"我的模板"分区内还有 📁 新建文件夹按钮）
+- **Import All Presets** —— 将全部内置预设复制到你的模板库
+- **Restore Hidden Presets** —— 恢复你之前隐藏的预设
+- **Export My Templates to Desktop** / **Export All Prompts to Desktop** —— 将你的模板库，或完整导入的历史记录，导出为 Markdown 文件到桌面
+
+针对单个提示词的操作就在提示词本身上：点击提示词名称打开它所在分区的弹出面板，每张卡片提供 **♥ Add**（保存到"我的模板"）、**✎ Edit**、行内重命名标题和 **🗑 Delete** —— 模板会被软删除到 Deleted 文件夹，预设则会被隐藏。在侧边栏中，模板行支持在文件夹之间拖拽，以及 **🗑** 删除按钮。
 
 ## 隐私说明
 
