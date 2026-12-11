@@ -12,7 +12,7 @@ AI coding tools are only as good as the prompts you give them. Most developers e
 
 ### My Templates
 
-Write and organize your own prompt templates in a folder structure that matches how you work. PromptDock seeds a starter set on first run — Requirements, Design, Development, Testing, Deployment, Maintenance, and Agents — and you can add, rename, or delete folders freely. Deleting a folder never deletes the templates inside; they fall back to unfiled.
+Write and organize your own prompt templates in a folder structure that matches how you work. PromptDock seeds a starter set on first run — Requirements, Design, Development, Testing, Deployment, Maintenance, and Agents — and you can add, rename, or delete folders freely. Deleting a folder never deletes the templates inside; they fall back to unfiled. Deleting a template is also a soft delete: it moves the template to a reserved **Deleted** folder, and only a second delete from there removes it for good. Adding a prompt that already exists in My Templates is blocked, so your library stays free of duplicates.
 
 ### Built-in Presets
 
@@ -20,7 +20,7 @@ Twelve ready-to-use prompts ship with the extension, covering debugging, refacto
 
 ### Prompt History from Your AI Tools
 
-PromptDock automatically scans your local Claude Code, Copilot Chat, and Codex session files and surfaces every prompt you've sent, grouped by tool, project, and conversation. It runs on startup and re-scans only changed files, so it stays fast even with a large history. Trigger a manual sync anytime.
+PromptDock scans your local Claude Code, Copilot Chat, and Codex session files and surfaces every prompt you've sent, grouped by tool, project, and conversation. Sync is on demand: run the sync command, use the toolbar button, or hit the per-section sync button next to a tool. Syncs are incremental — a per-file timestamp and size cache means only files that changed on disk are re-read, so it stays fast even with a large history. If a sync ever misses prompts, **Force Full Resync** clears the cache and rebuilds the entire archive from scratch.
 
 ### Search Across Everything
 
@@ -28,7 +28,7 @@ Each section has its own instant search box. For a single search across all temp
 
 ### Use a Prompt Instantly
 
-Click a prompt name to copy it to the clipboard and insert it at your cursor in one step (configurable). Any `{selection}` placeholder is automatically replaced with your active editor's text selection before copying or inserting.
+Click a prompt name to copy it to the clipboard and insert it at your cursor in one step (configurable). Any `{selection}` placeholder is automatically replaced with your active editor's text selection before copying or inserting, and `{input:Label}` placeholders open a quick input asking for a value each time the prompt is used.
 
 ### Pop-out Panel
 
@@ -42,12 +42,18 @@ Open any section — My Templates or a specific tool source — in its own detac
 
 ## Commands
 
-All commands are available from the Command Palette under **PromptDock**:
+All commands are available from the Command Palette under **PromptDock**; the most common ones also appear as toolbar buttons in the view:
 
 - **Search Prompts...** — search every prompt at once
-- **Sync Prompts from Claude Code / Copilot Chat / Codex** — manually refresh imported history
+- **Sync Prompts from Claude Code / Copilot Chat / Codex** — refresh imported history
+- **Force Full Resync (clear cache and re-read all history)** — rebuild the imported archive from scratch
 - **New Prompt Template...** / **New Folder...** — add to My Templates
 - **Import to My Templates** / **Import All Presets** — copy built-in presets into your library
+- **Restore Hidden Presets** — bring back presets you dismissed
+- **Export My Templates to Desktop** / **Export All Prompts to Desktop** — write your library, or the full imported history, out as Markdown to your Desktop
+- **Use Prompt (Copy / Insert)**, **Copy to Clipboard**, **Insert at Cursor** — per-prompt actions
+- **Edit** / **Rename** / **Delete** — work on templates; **Rename Folder** / **Delete Folder** — work on folders
+- **Refresh** — refresh the view
 
 ## Privacy
 
