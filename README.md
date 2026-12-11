@@ -52,3 +52,5 @@ All commands are available from the Command Palette under **PromptDock**:
 ## Privacy
 
 Everything PromptDock manages — templates, folders, imported history — is stored locally in VS Code's extension storage. Nothing is sent to any external service. History import only reads session files already on your machine.
+
+test
