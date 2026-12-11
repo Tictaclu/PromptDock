@@ -12,15 +12,15 @@ AI coding tools are only as good as the prompts you give them. Most developers e
 
 ### My Templates
 
-Write and organize your own prompt templates in a folder structure that matches how you work. PromptDock seeds a starter set on first run — Requirements, Design, Development, Testing, Deployment, Maintenance, and Agents — and you can add, rename, or delete folders freely. Deleting a folder never deletes the templates inside; they fall back to unfiled.
+Write and organize your own prompt templates in a folder structure that matches how you work. PromptDock seeds a starter set on first run — Requirements, Design, Development, Testing, Deployment, Maintenance, and Agents — and you can add, rename, or delete folders freely. Deleting a folder never deletes the templates inside; they fall back to unfiled. Deleting a template is also a soft delete: it moves the template to a reserved **Deleted** folder, and only a second delete from there removes it for good. Adding a prompt that already exists in My Templates is blocked, so your library stays free of duplicates.
 
 ### Built-in Presets
 
-Twelve ready-to-use prompts ship with the extension, covering debugging, refactoring, testing, documentation, code review, and performance. They appear pre-sorted into the right folders and can be imported into My Templates — individually or all at once — with a single click.
+Twelve ready-to-use prompts ship with the extension, covering debugging, refactoring, testing, documentation, code review, and performance. They appear pre-sorted into the right folders and can be imported into My Templates — individually or all at once — with a single click. Deleting a preset hides it (and drops a copy in the Deleted folder); bring it back anytime with **Restore Hidden Presets**.
 
 ### Prompt History from Your AI Tools
 
-PromptDock automatically scans your local Claude Code, Copilot Chat, and Codex session files and surfaces every prompt you've sent, grouped by tool, project, and conversation. It runs on startup and re-scans only changed files, so it stays fast even with a large history. Trigger a manual sync anytime.
+PromptDock scans your local Claude Code, Copilot Chat (including GitHub Copilot CLI), and Codex session files and surfaces every prompt you've sent, grouped by tool, project, and conversation. Where a tool stored a reply, the AI's response is kept with the prompt that produced it. Sync is on demand: run the sync command, use the toolbar button, or hit the per-section sync button next to a tool. Syncs are incremental — a per-file timestamp and size cache means only files that changed on disk are re-read, so it stays fast even with a large history. If a sync ever misses prompts, **Force Full Resync** clears the cache and rebuilds the entire archive from scratch.
 
 ### Search Across Everything
 
@@ -28,26 +28,31 @@ Each section has its own instant search box. For a single search across all temp
 
 ### Use a Prompt Instantly
 
-Click a prompt name to copy it to the clipboard and insert it at your cursor in one step (configurable). Any `{selection}` placeholder is automatically replaced with your active editor's text selection before copying or inserting.
+Click a prompt's name to open its section in the pop-out panel, then click the prompt's text to copy it to the clipboard and insert it at your cursor in one step (what happens is configurable). Any `{selection}` placeholder is automatically replaced with your active editor's text selection before copying or inserting, and `{input:Label}` placeholders open a quick input asking for a value each time the prompt is used. With no active editor to insert into, the prompt is copied to the clipboard instead.
 
 ### Pop-out Panel
 
-Open any section — My Templates or a specific tool source — in its own detached panel with **+ New Window**, so your prompt library stays visible alongside your code.
+Click any prompt name in the sidebar to open its section — My Templates or a specific tool source — in its own panel beside your code, so your prompt library stays visible alongside your code. The panel shows each prompt's full text (and the AI's response, where one was captured) with per-card **Add to My Templates**, **Edit**, and **Delete** actions, its own search box, an expand/collapse-all toggle, per-folder **New prompt** buttons, and per-source sync. A single shared panel is reused — opening another section just switches its content.
 
 ## Configuration
 
 | Setting | Description | Default |
 |---|---|---|
-| `promptdock.defaultAction` | What happens when you click a prompt: `copyAndInsert`, `copyOnly`, or `insertOnly`. | `copyAndInsert` |
+| `promptdock.defaultAction` | What happens when you use a prompt (click its text in the pop-out panel): `copyAndInsert`, `copyOnly`, or `insertOnly`. | `copyAndInsert` |
 
 ## Commands
 
-All commands are available from the Command Palette under **PromptDock**:
+Available from the Command Palette under **PromptDock**; the most common ones also appear as toolbar or in-view buttons:
 
 - **Search Prompts...** — search every prompt at once
-- **Sync Prompts from Claude Code / Copilot Chat / Codex** — manually refresh imported history
-- **New Prompt Template...** / **New Folder...** — add to My Templates
-- **Import to My Templates** / **Import All Presets** — copy built-in presets into your library
+- **Sync Prompts from Claude Code / Copilot Chat / Codex** — refresh imported history (also the toolbar button and the ↻ sync button next to each source)
+- **Force Full Resync (clear cache and re-read all history)** — rebuild the imported archive from scratch (also the ↺ button at the top of the view)
+- **New Prompt Template...** / **New Folder...** — add to My Templates (the My Templates section also has a 📁 new-folder button)
+- **Import All Presets** — copy all built-in presets into your library
+- **Restore Hidden Presets** — bring back presets you dismissed
+- **Export My Templates to Desktop** / **Export All Prompts to Desktop** — write your library, or the full imported history, out as Markdown to your Desktop
+
+Per-prompt actions live on the prompts themselves: click a prompt name to open its section in the pop-out panel, where each card offers **♥ Add** (to My Templates), **✎ Edit**, inline title rename, and **🗑 Delete** — templates soft-delete to the Deleted folder, presets hide. In the sidebar, template rows support drag-and-drop between folders and a **🗑** delete button.
 
 ## Privacy
 
